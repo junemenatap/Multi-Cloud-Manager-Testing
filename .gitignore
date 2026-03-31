@@ -1,0 +1,28 @@
+.terraform/
+terraform.tfstate*
+
+*.tfstate
+*.tfstate.backup
+
+*.tfvars
+*.json
+
+gcp_ssh_key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# SSH Keys (NEVER UPLOAD THESE)
+gcp/gcp_ssh_key
+gcp/gcp_ssh_key.pub
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# OS files
+.DS_Store

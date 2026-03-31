@@ -1,0 +1,28 @@
+---
+- name: Setup Simple Cloud-Powered Web Server
+  hosts: gcp_servers
+  become: yes # sudo
+
+  tasks:
+    - name: Update system packages
+      apt:
+        update_cache: yes
+
+    - name: Install Nginx (The Web Server)
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Copy my main image
+      copy:
+        src: ./website_files/  # This folder on your laptop
+        dest: /var/www/html/   # The folder Nginx serves to the web
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Making sure ngix is up
+      service:
+        name: nginx
+        state: started
