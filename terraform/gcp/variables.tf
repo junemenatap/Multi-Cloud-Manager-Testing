@@ -12,7 +12,7 @@ variable "gcp_project_id" {
 variable "gcp_region" {
     description = "Deployed region"
     type = string
-    default = "asia-southeast2" # Jakarta
+    default = "us-east1" # S. Carolina for the free tier
 }
 
 variable "instance_name" {

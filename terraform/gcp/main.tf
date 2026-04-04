@@ -47,10 +47,10 @@ resource "google_compute_firewall" "allow_ssh" {
     source_ranges = ["0.0.0.0/0"]
 }
 
-resource "local_file" "ansible_inventory" {
+resource "local_file" "gcp_inventory" {
   content = <<EOT
 [gcp_servers]
 gcp_vm ansible_host=${google_compute_instance.vm_instance.network_interface.0.access_config.0.nat_ip} ansible_user=${var.ssh_user} ansible_ssh_private_key_file=./gcp/gcp_ssh_key
 EOT
-  filename = "../inventory.ini" # This places it in your root folder
+  filename = "../inventories/gcp.ini" # This places it in your inventories folder
 }

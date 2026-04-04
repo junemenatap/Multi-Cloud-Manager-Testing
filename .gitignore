@@ -1,28 +1,31 @@
-.terraform/
-terraform.tfstate*
+# --- Terraform (Catch-all for any cloud subfolder) ---
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.backup
+**/.terraform.lock.hcl
+**/*.tfvars
 
-*.tfstate
-*.tfstate.backup
+# --- Cloud Credentials & Secrets ---
+# Catches GCP JSON keys or Azure Service Principal files
+**/*.json
 
-*.tfvars
-*.json
+# --- SSH Keys (The "Precision" Way) ---
+# This rule ignores ANY file ending in _key in ANY folder
+**/*_key
+# But we DO want to keep the .pub files so we know which keys we used
+!**/*_key.pub
 
-gcp_ssh_key
+# --- Ansible / Generated Infrastructure ---
+# Since terraform generates these, they shouldn't be in Git
+inventories/
+*.ini
 
-# Python
+# --- Python & Environment ---
 .venv/
 __pycache__/
 *.py[cod]
 
-# SSH Keys (NEVER UPLOAD THESE)
-gcp/gcp_ssh_key
-gcp/gcp_ssh_key.pub
-
-# Terraform
-.terraform/
-*.tfstate
-*.tfstate.backup
-.terraform.lock.hcl
-
-# OS files
+# --- OS & IDE ---
 .DS_Store
+.vscode/
+.idea/
